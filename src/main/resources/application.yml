@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: clienttrack
+  config:
+    # Local, uncommitted settings (database password etc.). See application-local.example.yml.
+    import: optional:file:./application-local.yml
+  autoconfigure:
+    # Admins come from the database, so Spring's generated in-memory user is not wanted.
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/clienttrack}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema; Hibernate only checks that entities match it.
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 55MB
+
+server:
+  tomcat:
+    max-part-count: 20
+    # Read the rest of a refused upload, so the client gets the error instead of a dropped connection.
+    max-swallow-size: 60MB
+  address: 127.0.0.1
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ClientTrackDevelopmentSecretKey2026ForLocalUseOnly}
+    ttl: 8h
+  cookie:
+    # Set to true when the site is served over HTTPS.
+    secure: ${COOKIE_SECURE:false}
+  admin:
+    name: Administrator
+    email: pawan@gmail.com
+    password: Pawanson@2005
+    # Used once, to create the first admin when the admins table is empty.
+#    name: ${ADMIN_NAME:Administrator}
+#    email: ${ADMIN_EMAIL:pawan@gmail.com}
+#    password: ${ADMIN_PASSWORD:Pawan@2005}
+
+
+  storage:
+    # Private upload folder; never served directly.
+    root: ${UPLOAD_DIR:./uploads}

@@ -1,0 +1,17 @@
+package com.clienttrack.activity.entity;
+
+public enum ActivityType {
+    CLIENT_CREATED,
+    CLIENT_UPDATED,
+    CLIENT_ARCHIVED,
+    PROFILE_IMAGE_UPLOADED,
+    PAYMENT_ADDED,
+    PAYMENT_CORRECTED,
+    PAYMENT_REVERSED,
+    PAYMENT_COMPLETED,
+    PROOF_UPLOADED,
+    PROOF_REMOVED,
+    NOTE_ADDED,
+    NOTE_UPDATED,
+    NOTE_DELETED
+}

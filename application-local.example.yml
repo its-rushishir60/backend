@@ -1,0 +1,13 @@
+# Copy to application-local.yml (ignored by git) and set your own values.
+spring:
+  datasource:
+    username: clienttrack
+    password: choose-a-strong-password
+app:
+  jwt:
+    # At least 32 characters of random text. Changing it signs everyone out.
+    secret: replace-with-at-least-32-random-characters
+  admin:
+    email: you@example.com
+    # At least 12 characters. Only used to create the first admin.
+    password: choose-a-long-admin-password
