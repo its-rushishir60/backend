@@ -12,11 +12,10 @@ WORKDIR /app
 RUN useradd --system --uid 10001 app && mkdir uploads && chown app uploads
 COPY --from=build /app/target/*.jar app.jar
 
-ENV SERVER_ADDRESS=0.0.0.0 \
+ENV SPRING_PROFILES_ACTIVE=prod \
+    SERVER_ADDRESS=0.0.0.0 \
     UPLOAD_DIR=/app/uploads \
     JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=70
-# Blank on purpose: startup fails until a real secret is set, instead of using the development one.
-ENV JWT_SECRET=""
 
 USER app
 EXPOSE 8080

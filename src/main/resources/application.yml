@@ -18,6 +18,8 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: true
+    # One folder per database: mysql (local) and postgresql (production).
+    locations: classpath:db/migration/{vendor}
   servlet:
     multipart:
       max-file-size: 5MB
@@ -28,8 +30,9 @@ server:
     max-part-count: 20
     # Read the rest of a refused upload, so the client gets the error instead of a dropped connection.
     max-swallow-size: 60MB
-  address: 127.0.0.1
-  port: 8080
+  # Loopback only by default. The Docker image sets SERVER_ADDRESS=0.0.0.0, and Render sets PORT.
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:8080}
 
 app:
   jwt:
@@ -39,14 +42,10 @@ app:
     # Set to true when the site is served over HTTPS.
     secure: ${COOKIE_SECURE:false}
   admin:
-    name: Administrator
-    email: pawan@gmail.com
-    password: Pawanson@2005
     # Used once, to create the first admin when the admins table is empty.
-#    name: ${ADMIN_NAME:Administrator}
-#    email: ${ADMIN_EMAIL:pawan@gmail.com}
-#    password: ${ADMIN_PASSWORD:Pawan@2005}
-
+    name: ${ADMIN_NAME:Administrator}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
 
   storage:
     # Private upload folder; never served directly.

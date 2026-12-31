@@ -1,0 +1,13 @@
+# Production (Render). The Docker image turns this on with SPRING_PROFILES_ACTIVE=prod.
+# No fallback values: a missing variable must stop the app, not point it at a development default.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  cookie:
+    secure: true
